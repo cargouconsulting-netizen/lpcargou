@@ -1,25 +1,27 @@
-# Landing page Cargou Consulting
+# Site Cargou Consulting
 
-Page unique, sans framework : `index.html` + `assets/`. Déployable telle quelle sur Vercel (projet statique, aucune commande de build).
+Site statique de 12 pages, sans framework ni étape de build. Un push sur `main` met le site en production sur Vercel.
 
-## Configuration
+## Pages
 
-Bloc `CONFIG` en bas de `index.html` :
-
-| Clé | Rôle |
+| Fichier | URL |
 |---|---|
-| `VIDEO_MP4` | URL directe du MP4 de la VSL (Bunny, Cloudflare Stream…). Prioritaire sur YouTube. |
-| `YOUTUBE_ID` | Identifiant YouTube de la VSL, lecture via youtube-nocookie.com. |
-| `WEB3FORMS_KEY` | Clé Web3Forms du formulaire. Vide = envoi simulé. |
-| `CALENDLY_URL` | Si renseignée, remplace le formulaire par Calendly. |
-| `VIDEO_GATE_SECONDS` | 0 = page complète. Ex. 180 = la suite s'affiche après 3 min de vidéo. |
+| `index.html` | `/` |
+| `creer-mon-entreprise.html` | `/creer-mon-entreprise` |
+| `piloter-mon-entreprise.html` | `/piloter-mon-entreprise` |
+| `restaurateurs.html`, `artisans-prestataires.html`, `coiffure.html` | pages secteur |
+| `mon-travail.html`, `autres-prestations.html`, `formations.html`, `qui-je-suis.html` | idem |
+| `mentions-legales.html`, `confidentialite.html` | idem |
+| `merci.html`, `404.html` | après envoi du formulaire, page introuvable |
+| `diagnostic-gratuit.html` | ancienne landing page VSL, réglages dans son bloc `CONFIG` |
 
-Remplacer le domaine de `og:image` dans le `<head>` par le domaine final.
+Les URL sans `.html` viennent de `cleanUrls` dans `vercel.json`. L'en-tête et le pied de page sont répétés dans chaque fichier.
 
-## Vidéo
+## Formulaires
 
-Le dossier `video/` (ignoré par Git) contient l'original Frame.io et les encodages web 1080p / 720p. La vidéo doit être hébergée sur un service dédié, pas dans ce dépôt ni sur Vercel.
+Les formulaires « Rappelez-moi » passent par FormSubmit, puis redirigent vers `/merci`. Au premier envoi depuis le domaine, FormSubmit envoie un e-mail d'activation à valider. La landing `/diagnostic-gratuit` utilise Web3Forms.
 
-## Polices
+## Médias
 
-SF Pro Display (police système Apple), Inter en repli via Google Fonts.
+- `assets/site/` : images WebP. `assets/fonts/` : Inter auto-hébergée (licence SIL OFL 1.1).
+- `video/` (ignoré par Git) : sources de la VSL, hébergée sur YouTube.
