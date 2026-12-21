@@ -19,7 +19,7 @@ Les URL sans `.html` viennent de `cleanUrls` dans `vercel.json`. L'en-tête et l
 
 ## Formulaires
 
-Les formulaires « Rappelez-moi » passent par FormSubmit, puis redirigent vers `/merci`. Au premier envoi depuis le domaine, FormSubmit envoie un e-mail d'activation à valider. La landing `/diagnostic-gratuit` utilise Web3Forms.
+À l'envoi, `assets/formulaire.js` transmet une copie par e-mail (FormSubmit) puis redirige vers WhatsApp avec un message prérempli ; le numéro est en haut du fichier. Sans JavaScript, FormSubmit redirige vers `/merci`. Au premier envoi depuis le domaine, FormSubmit envoie un e-mail d'activation à valider. La landing `/diagnostic-gratuit` utilise Web3Forms.
 
 ## Médias
 
