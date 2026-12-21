@@ -23,5 +23,6 @@ Les URL sans `.html` viennent de `cleanUrls` dans `vercel.json`. L'en-tête et l
 
 ## Médias
 
+- `assets/video.js` : ouvre tout lien YouTube dans un lecteur intégré (youtube-nocookie.com). Pour ajouter une vidéo, il suffit d'un lien YouTube normal et du script dans le `<head>`.
 - `assets/site/` : images WebP. `assets/fonts/` : Inter auto-hébergée (licence SIL OFL 1.1).
 - `video/` (ignoré par Git) : sources de la VSL, hébergée sur YouTube.
